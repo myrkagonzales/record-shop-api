@@ -9,10 +9,7 @@ import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -49,18 +46,22 @@ public class CategoriesController
 
     // add the appropriate annotation for a get action
     @GetMapping("/{id}")
-    public Category getById(@PathVariable int id)
-    {
-        // get the category by id
-        return categoryService.getById(id);
-    }
 
+        public Category getById (@PathVariable int id)
+    {
+        Category category = categoryService.getById(id);
+        if (category == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        return category;
+    }
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
     @GetMapping("{categoryId}/products")
     public List<Product> getProductsById(@PathVariable int categoryId)
     {
         // get a list of product by categoryId
+        if (categoryService.getById(categoryId) == null)
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         return productService.listByCategoryId(categoryId);
     }
 
@@ -83,9 +84,11 @@ public class CategoriesController
     public Category updateCategory(@PathVariable int id, @RequestBody Category category)
     {
         // update the category by id and return the updated category (200 OK)
-        return categoryService.update(id, category);
+       Category updated = categoryService.update(id, category);
+       if (updated == null)
+           throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+       return updated;
     }
-
 
     // add annotation to call this method for a DELETE action - the url path must include the categoryId
     @DeleteMapping("/{id}")
@@ -94,7 +97,9 @@ public class CategoriesController
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
         // delete the category by id and return status 204 No Content
-        categoryService.delete(id);
-        return ResponseEntity.noContent().build();
+       if (categoryService.getById(id) == null)
+           throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+       categoryService.delete(id);
+       return ResponseEntity.noContent().build();
     }
 }
