@@ -48,13 +48,9 @@ flowchart LR
 
 ## Application Screenshots
 
-> *Drop screenshots into an `images/` folder in the repo root (or swap the filenames below to match yours).*
-
-| Storefront & Product Filtering | Cart with 3+ Vinyl Crate Deal | Checkout & Order Response (Insomnia) |
+| Storefront & Filtering | Cart with 3+ Vinyl Crate Deal | Checkout Response (Insomnia) |
 | :---: | :---: | :---: |
-| ![Storefront](images/home.png) | ![Cart Crate Deal](images/cart-crate-deal.png) | ![Insomnia Checkout](images/insomnia-checkout.png) |
-
----
+| ![Storefront](images/Storefront.png) | ![Cart Crate Deal](images/Cart%20Crate%20Deal.png) | ![Insomnia Checkout](images/Insomnia%20Checkout.png) |
 
 ## Completed Phases
 
@@ -179,8 +175,8 @@ public Order checkout(int userId)
 
 ## Running Locally
 
-1. Run `database/create_database_recordshop.sql` in **MySQL Workbench** (creates the `recordshop` schema and demo users: `user`, `admin`, and `george`, all with password `password`).
-2. Check MySQL credentials in `src/main/resources/application.properties` (defaults to `localhost:3306/recordshop`, `DB_USERNAME=root`, `DB_PASSWORD=password`).
+1. Run `database/create_database_recordshop.sql` in **MySQL Workbench** to create the `recordshop` schema and sample catalog (includes the seeded demo accounts).
+2. Configure your local MySQL connection in `src/main/resources/application.properties` or via environment variables (`DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`).
 3. Start `ECommerceApplication` in IntelliJ (API runs at `http://localhost:8080`).
 4. Interactive API docs are available at `http://localhost:8080/swagger-ui.html`.
 
