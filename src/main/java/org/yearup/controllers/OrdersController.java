@@ -40,7 +40,7 @@ public class OrdersController
         int userId = getCurrentUserId(principal);
         return orderService.getOrdersByUserId(userId);
     }
-    // helper to look up the logged-in user's database ID from the JMT principal
+    // helper to look up the logged-in user's database ID from the JWT principal
     private int getCurrentUserId(Principal principal)
     {
         User user = userService.getByUserName(principal.getName());
