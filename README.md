@@ -290,7 +290,7 @@ Some ideas I'd like to explore in future versions include:
 
 ### Thanks for stopping by OTRO ROLLO!
 
-*Music is universal. No matter where you're from or what you listen to, there's a record for everyone*
+*Music is universal.*
 
 **Built by Myrka Gonzales**
 
