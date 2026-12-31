@@ -11,11 +11,15 @@ import org.yearup.service.ProductService;
 import java.math.BigDecimal;
 import java.util.List;
 
+
+//handles API requests related to products
 @RestController
 @RequestMapping("products")
 @CrossOrigin
 public class ProductsController
+
 {
+    // The service handles the actual product operations
     private final ProductService productService;
 
     public ProductsController(ProductService productService)
@@ -23,6 +27,7 @@ public class ProductsController
         this.productService = productService;
     }
 
+    // Retrieves products, with optional filters for category, price, and genre
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
@@ -33,6 +38,7 @@ public class ProductsController
         return productService.search(categoryId, minPrice, maxPrice, subCategory);
     }
 
+    // Finds one product by ID and returns 404 if it doesn't exist
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
     public Product getById(@PathVariable int id)
@@ -45,6 +51,7 @@ public class ProductsController
         return product;
     }
 
+    // Creates a new product. only administrators can add products
     @PostMapping()
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
@@ -53,6 +60,7 @@ public class ProductsController
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
+    // Updates an existing product after checking that it exists
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Product updateProduct(@PathVariable int id, @RequestBody Product product)
@@ -63,6 +71,7 @@ public class ProductsController
         return productService.update(id, product);
     }
 
+    // Deletes a product by ID. Returns 204 when the deletion succeeds
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id)
